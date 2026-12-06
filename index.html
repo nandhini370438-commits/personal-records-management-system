@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Personal Records Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Personal Records Management System</h1>
+
+    <p style="text-align:center;">
+        Create your profile and explore public profiles.
+    </p>
+
+    <div style="text-align:center; margin-top:30px;">
+
+        <a href="/add-record" class="btn">
+            Add Record
+        </a>
+
+        <a href="/search-records" class="btn">
+            View Details
+        </a>
+
+        <a href="/view-records" class="btn">
+            View All Profiles
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

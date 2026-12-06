@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Profile Details</h1>
+
+    <div class="record-box">
+
+        <h2>{{ record['name'] }}</h2>
+
+        <p><strong>Age Group:</strong> {{ record['age_group'] or 'Not provided' }}</p>
+
+        <p><strong>Course:</strong> {{ record['course'] }}</p>
+
+        <p><strong>College:</strong> {{ record['college'] }}</p>
+
+        <p><strong>City:</strong> {{ record['city'] or 'Not provided' }}</p>
+
+        <p><strong>Skills:</strong> {{ record['skills'] or 'Not provided' }}</p>
+
+        <p><strong>Interests:</strong> {{ record['interests'] or 'Not provided' }}</p>
+
+        <p><strong>Achievements:</strong> {{ record['achievements'] or 'Not provided' }}</p>
+
+        <p><strong>About Me:</strong></p>
+        <p>{{ record['about'] or 'Not provided' }}</p>
+
+    </div>
+
+    <a href="/search-records" class="btn">Back to Search</a>
+
+    <a href="/" class="btn">Home</a>
+
+</div>
+
+</body>
+</html>

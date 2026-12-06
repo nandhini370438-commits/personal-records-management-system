@@ -1,0 +1,6 @@
+records.db
+record.db
+_pycache__/
+.venv/
+venv/
+.env

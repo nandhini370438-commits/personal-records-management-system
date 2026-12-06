@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Record</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1>Edit Your Record</h1>
+
+        <form action="/edit-record/{{ record['id'] }}" method="POST">
+
+            <label>Name:</label>
+            <input type="text" name="name" value="{{ record['name'] }}" required>
+
+            <label>Age:</label>
+            <input type="number" name="age" value="{{ record['age'] }}" min="1" max="120" required>
+
+            <label>Course:</label>
+            <input type="text" name="course" value="{{ record['course'] }}" required>
+
+            <label>College Name:</label>
+            <input type="text" name="college" value="{{ record['college'] }}" required>
+
+            <label>Skills:</label>
+            <input type="text" name="skills" value="{{ record['skills'] or '' }}">
+
+            <label>About Me:</label>
+            <textarea name="about" rows="4">{{ record['about'] or '' }}</textarea>
+
+            <button type="submit">Update Record</button>
+
+        </form>
+
+        <a href="/view-records">Back to Records</a>
+
+    </div>
+</body>
+</html>
