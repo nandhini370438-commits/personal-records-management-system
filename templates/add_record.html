@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Add Your Profile</h1>
+    <p>Enter your details below</p>
+
+    <form action="/add-record" method="POST">
+
+        <label>Full Name</label>
+        <input type="text" name="name" required>
+
+        <label>Age Group</label>
+        <select name="age_group" required>
+            <option value="">Select Age Group</option>
+            <option value="Below 18">Below 18</option>
+            <option value="18 - 25">18 - 25</option>
+            <option value="26 - 35">26 - 35</option>
+            <option value="Above 35">Above 35</option>
+        </select>
+
+        <label>Course</label>
+        <input type="text" name="course" required>
+
+        <label>College</label>
+        <input type="text" name="college" required>
+
+        <label>City</label>
+        <input type="text" name="city" required>
+
+        <label>Skills</label>
+        <textarea name="skills" placeholder="Enter your skills"></textarea>
+
+        <label>Interests</label>
+        <textarea name="interests" placeholder="Enter your interests"></textarea>
+
+        <label>Achievements</label>
+        <textarea name="achievements" placeholder="Enter your achievements"></textarea>
+
+        <label>About Me</label>
+        <textarea name="about" placeholder="Write about yourself"></textarea>
+
+        <p>
+            <input type="checkbox" name="consent" value="yes" required>
+            I agree to display the above profile details publicly.
+        </p>
+
+        <button type="submit">Submit Profile</button>
+
+    </form>
+
+    <br>
+    <a href="/">Back to Home</a>
+
+</div>
+
+</body>
+</html>
