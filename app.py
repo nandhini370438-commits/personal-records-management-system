@@ -166,10 +166,55 @@ def search_records():
     )
 
 
-# Public editing is disabled
+# Edit profile
 @app.route('/edit-record/<int:record_id>', methods=['GET', 'POST'])
 def edit_record(record_id):
-    return "Editing profiles is not available on this public website.", 403
+
+    conn = get_db_connection()
+
+    record = conn.execute(
+        'SELECT * FROM records WHERE id = ?',
+        (record_id,)
+    ).fetchone()
+
+    if record is None:
+        conn.close()
+        return "Profile not found!", 404
+
+    if request.method == 'POST':
+
+        name = request.form.get('name', '').strip()
+        age_group = request.form.get('age_group', '').strip()
+        course = request.form.get('course', '').strip()
+        college = request.form.get('college', '').strip()
+        city = request.form.get('city', '').strip()
+        skills = request.form.get('skills', '').strip()
+        interests = request.form.get('interests', '').strip()
+        achievements = request.form.get('achievements', '').strip()
+        about = request.form.get('about', '').strip()
+
+        if not all([name, age_group, course, college, city]):
+            conn.close()
+            return "Please fill all required fields!", 400
+
+        conn.execute('''
+            UPDATE records
+            SET name=?, age_group=?, course=?, college=?,
+                city=?, skills=?, interests=?, achievements=?, about=?
+            WHERE id=?
+        ''', (
+            name, age_group, course, college, city,
+            skills, interests, achievements, about, record_id
+        ))
+
+        conn.commit()
+        conn.close()
+
+        return redirect('/record/' + str(record_id))
+
+    conn.close()
+
+    return render_template('edit_record.html', record=record)
 
 
 # Public deletion is disabled
