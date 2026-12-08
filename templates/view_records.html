@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>View Records</h1>
+
+        <h2>Submitted Records</h2>
+
+        {% if records %}
+
+            {% for record in records %}
+
+                <div class="record-box">
+                    <h3>{{ record['name'] }}</h3>
+                    <p>Course: {{ record['course'] }}</p>
+                    <a href="/record/{{ record['id'] }}">
+                        View Details
+                    </a>
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No records found.</p>
+
+        {% endif %}
+
+        <a href="/">Back to Home</a>
+
+    </div>
+
+</body>
+</html>
