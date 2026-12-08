@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Profiles</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Search Profiles</h1>
+
+    <p>Enter a person's name to find their profile.</p>
+
+    <form action="/search-records" method="GET">
+
+        <label>Search by Name</label>
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter person's name"
+            value="{{ request.args.get('name', '') }}"
+            required
+        >
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <hr>
+
+    {% if request.args.get('name') %}
+
+        <h2>Search Results</h2>
+
+        {% if records %}
+
+            {% for record in records %}
+
+                <div class="record-box">
+
+                    <h3>{{ record['name'] }}</h3>
+
+                    <p>Course: {{ record['course'] }}</p>
+
+                    <p>College: {{ record['college'] }}</p>
+
+                    <p>City: {{ record['city'] or 'Not provided' }}</p>
+
+                    <a href="/record/{{ record['id'] }}" class="btn">
+                        View Profile
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No profiles found!</p>
+
+        {% endif %}
+
+    {% endif %}
+
+    <br>
+
+    <a href="/" class="btn">Back to Home</a>
+
+</div>
+
+</body>
+</html>
