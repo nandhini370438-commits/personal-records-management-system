@@ -1,0 +1,181 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    margin-top: 150px;
+}
+
+h1 {
+    color: #2563eb;
+}
+
+p {
+    color: #555;
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 25px;
+    margin: 15px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.view {
+    background-color: #15803d;
+}
+
+.btn:hover {
+    opacity: 0.8;
+}
+form {
+    max-width: 400px;
+    margin: 20px auto;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+button {
+    background-color: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+.record-box {
+    background-color: white;
+    padding: 15px;
+    margin: 15px auto;
+    max-width: 400px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px #ccc;
+}
+
+.record-box h3 {
+    color: #2563eb;
+}
+
+.record-box a {
+    color: green;
+    text-decoration: none;
+}
+.delete-btn {
+    background-color: #dc2626;
+    margin-bottom: 15px;
+}
+/* Main website design */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2ff;
+    margin: 0;
+    padding: 0;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+h1 {
+    color: #3730a3;
+    text-align: center;
+}
+
+h2 {
+    color: #4338ca;
+}
+
+p {
+    line-height: 1.6;
+}
+
+.btn {
+    display: inline-block;
+    background: #4f46e5;
+    color: white;
+    padding: 12px 22px;
+    margin: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #312e81;
+}
+
+button {
+    background: #4f46e5;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #312e81;
+}
+
+.record-box {
+    background: #f8fafc;
+    padding: 20px;
+    margin: 15px auto;
+    max-width: 500px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #991b1b;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    box-sizing: border-box;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
