@@ -1,41 +1,51 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Edit Record</title>
+    <title>Edit Profile</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
 <body>
-    <div class="container">
 
-        <h1>Edit Your Record</h1>
+<div class="container">
 
-        <form action="/edit-record/{{ record['id'] }}" method="POST">
+    <h1>Edit Profile</h1>
 
-            <label>Name:</label>
-            <input type="text" name="name" value="{{ record['name'] }}" required>
+    <form action="/edit-record/{{ record['id'] }}" method="POST">
 
-            <label>Age:</label>
-            <input type="number" name="age" value="{{ record['age'] }}" min="1" max="120" required>
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ record['name'] }}" required>
 
-            <label>Course:</label>
-            <input type="text" name="course" value="{{ record['course'] }}" required>
+        <label>Age Group:</label>
+        <input type="text" name="age_group" value="{{ record['age_group'] or '' }}" required>
 
-            <label>College Name:</label>
-            <input type="text" name="college" value="{{ record['college'] }}" required>
+        <label>Course:</label>
+        <input type="text" name="course" value="{{ record['course'] }}" required>
 
-            <label>Skills:</label>
-            <input type="text" name="skills" value="{{ record['skills'] or '' }}">
+        <label>College:</label>
+        <input type="text" name="college" value="{{ record['college'] }}" required>
 
-            <label>About Me:</label>
-            <textarea name="about" rows="4">{{ record['about'] or '' }}</textarea>
+        <label>City:</label>
+        <input type="text" name="city" value="{{ record['city'] or '' }}" required>
 
-            <button type="submit">Update Record</button>
+        <label>Skills:</label>
+        <textarea name="skills">{{ record['skills'] or '' }}</textarea>
 
-        </form>
+        <label>Interests:</label>
+        <textarea name="interests">{{ record['interests'] or '' }}</textarea>
 
-        <a href="/view-records">Back to Records</a>
+        <label>Achievements:</label>
+        <textarea name="achievements">{{ record['achievements'] or '' }}</textarea>
 
-    </div>
+        <label>About Me:</label>
+        <textarea name="about">{{ record['about'] or '' }}</textarea>
+
+        <button type="submit" class="btn">Update Profile</button>
+
+    </form>
+
+    <a href="/record/{{ record['id'] }}" class="btn">Cancel</a>
+
+</div>
+
 </body>
 </html>
